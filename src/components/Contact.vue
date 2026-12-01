@@ -3,7 +3,11 @@
         <h2 style="font-size: 25px;">Contact</h2>
 
         <p class="lead" style="margin-top: 0;">
+<<<<<<< HEAD
             Tell us what you need. We will respond with a straightforward plan and a cost.
+=======
+            Tell us about your business and what you would like to improve. We'll help you explore a practical solution and provide a clear proposal.
+>>>>>>> dev
         </p>
 
         <form class="form" @submit.prevent="submitContact" aria-label="Contact form">
@@ -14,6 +18,15 @@
             <input id="email" v-model="contactEmail" type="email" placeholder="hello@example.com" autocomplete="email"
                 required />
 
+<<<<<<< HEAD
+=======
+            <label for="service" style="margin-top: 12px;">Service you are interested in <span>(optional)</span></label>
+            <select id="service" v-model="serviceInterest">
+                <option value="">Choose a service</option>
+                <option v-for="service in services" :key="service.slug" :value="service.shortTitle">{{ service.shortTitle }}</option>
+            </select>
+
+>>>>>>> dev
             <label for="message" style="margin-top: 12px;">Message</label>
             <textarea id="message" v-model="contactMessage"
                 placeholder="Briefly describe what you need (e.g. Starter Website, Business Website, System...)"
@@ -53,19 +66,31 @@
 </template>
 <script setup>
 import { ref } from "vue";
+<<<<<<< HEAD
+=======
+import { services } from "../content/services.js";
+>>>>>>> dev
 const EMAILURL = "https://emailsendr.taifa-devs.workers.dev";
 const WHATSAPP_NUMBER = "254704210555";
 
 const contactName = ref("");
 const contactEmail = ref("");
 const contactMessage = ref("");
+<<<<<<< HEAD
+=======
+const serviceInterest = ref("");
+>>>>>>> dev
 const contactStatus = ref("idle");
 
 
 function getWhatsAppLink() {
     const text = (
         `Hi TaifaDevs, my name is ${contactName.value || ""}. ` +
+<<<<<<< HEAD
         `I need help with: ${contactMessage.value || ""}`
+=======
+        `I need help with: ${serviceInterest.value ? `${serviceInterest.value} — ` : ""}${contactMessage.value || ""}`
+>>>>>>> dev
     ).trim();
 
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
@@ -78,7 +103,11 @@ async function submitContact() {
         const payload = {
             name: contactName.value.trim(),
             email: contactEmail.value.trim(),
+<<<<<<< HEAD
             message: contactMessage.value.trim(),
+=======
+            message: [serviceInterest.value && `Service of interest: ${serviceInterest.value}`, contactMessage.value.trim()].filter(Boolean).join("\n\n"),
+>>>>>>> dev
         };
 
         const res = await fetch(EMAILURL, {
@@ -96,6 +125,10 @@ async function submitContact() {
         contactName.value = "";
         contactEmail.value = "";
         contactMessage.value = "";
+<<<<<<< HEAD
+=======
+        serviceInterest.value = "";
+>>>>>>> dev
 
         setTimeout(() => {
             contactStatus.value = "idle";
@@ -104,4 +137,8 @@ async function submitContact() {
         contactStatus.value = "error";
     }
 }
+<<<<<<< HEAD
 </script>
+=======
+</script>
+>>>>>>> dev

@@ -7,7 +7,11 @@
       Built for businesses that want to go online fast and professionally.
     </p>
 
+<<<<<<< HEAD
     <div class="project-list">
+=======
+    <div class="project-list pricing-grid">
+>>>>>>> dev
       <!-- Starter -->
       <div class="project" role="article" aria-label="Starter Website Package">
         <div class="project-title">Starter Website — KES 25,000</div>
@@ -87,6 +91,12 @@
     <p class="tiny-note">
       Hosting and domain costs are paid separately to providers. We’ll guide you on the best options for your project.
     </p>
+<<<<<<< HEAD
+=======
+    <p class="tiny-note">
+      Custom software, AI automation, SEO, advertising and ongoing support are scoped to your requirements. Contact us for a tailored proposal. Third-party subscriptions, API usage and advertising budgets may be billed separately.
+    </p>
+>>>>>>> dev
     <section class="faq">
       <h3>Frequently Asked Questions</h3>
 
@@ -107,4 +117,8 @@
       </details>
     </section>
   </section>
+<<<<<<< HEAD
 </template>
+=======
+</template>
+>>>>>>> dev

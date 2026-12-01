@@ -3,7 +3,11 @@
     {
       "source": "/(.*)",
       "headers": [
+<<<<<<< HEAD
         { "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://technav.store" }
+=======
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://taifadevs.co.ke" }
+>>>>>>> dev
       ]
     }
   ]
