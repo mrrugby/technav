@@ -27,10 +27,11 @@
 =======
   <div class="hero-layout">
     <section class="hero-copy" aria-label="Hero">
-      <h1>Technology that moves your business <span>forward.</span></h1>
+      <h1>Technology that moves <span>your business forward.</span></h1>
 
       <p class="lead">
-        We help businesses in Kenya build better digital experiences, develop custom software and automate everyday operations using AI.
+        We help businesses in Kenya build better digital experiences, develop custom software and automate everyday
+        operations using AI.
       </p>
 
       <div class="cta-row">
@@ -55,12 +56,14 @@
       <div class="snapshot-list">
         <a class="snapshot-item" href="/services/web-development/">
           <span class="snapshot-number">01</span>
-          <span><strong>Web Design & Development</strong><small>Professional websites and web applications.</small></span>
+          <span><strong>Web Design & Development</strong><small>Professional websites and web
+              applications.</small></span>
           <span class="snapshot-arrow" aria-hidden="true">↗</span>
         </a>
         <a class="snapshot-item" href="/services/ai-automation/">
           <span class="snapshot-number">02</span>
-          <span><strong>AI & Business Automation</strong><small>Reduce repetitive work with practical workflows.</small></span>
+          <span><strong>AI & Business Automation</strong><small>Reduce repetitive work with practical
+              workflows.</small></span>
           <span class="snapshot-arrow" aria-hidden="true">↗</span>
         </a>
         <a class="snapshot-item" href="/services/app-development/">

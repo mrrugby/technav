@@ -1,0 +1,17 @@
+# Taifa Devs
+
+> A Kenyan tech services company offering website, software, and AI-powered automation for businesses in internationally.
+
+## Main
+
+- [Taifa Devs | Technology That Moves Your Business Forward](https://taifadevs.co.ke/): Taifa Devs helps businesses in Kenya and internationally build professional websites, useful software and practical AI-powered automation
+
+## Services
+
+- [Technology Services for Businesses](https://taifadevs.co.ke/services): Explore website development, custom software, AI automation, e-commerce, SEO, and website support from Taifa Devs
+- [Shopify & E-commerce Development in Kenya](https://taifadevs.co.ke/services/shopify-ecommerce): Taifa Devs builds Shopify stores and custom e-commerce websites with product catalogues, checkout, payments and order management
+- [Custom App & Software Development](https://taifadevs.co.ke/services/app-development): Explore custom business software, applications, dashboards, CRM tools and integrations built around your requirements by Taifa Devs
+- [Website Design & Development in Kenya](https://taifadevs.co.ke/services/web-development): Taifa Devs designs and develops responsive business websites, landing pages and web applications for businesses in Kenya and internationally
+- [SEO & Digital Marketing Services in Kenya](https://taifadevs.co.ke/services/seo-digital-marketing): Taifa Devs supports technical and on-page SEO, local search, content optimisation and paid campaign setup for businesses in Kenya
+- [Website Maintenance & Support in Kenya](https://taifadevs.co.ke/services/website-maintenance): Get website updates, bug fixes, backups, security improvements and performance support from Taifa Devs in Kenya
+- [AI & Business Automation Services in Kenya](https://taifadevs.co.ke/services/ai-automation): Taifa Devs helps businesses in Kenya automate repetitive work with connected apps, intelligent workflows and AI-assisted processing

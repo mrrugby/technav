@@ -47,36 +47,40 @@
 =======
     <header class="topbar">
       <a class="brand" href="/#top" aria-label="Taifa Devs home">
-        <img class="brand-mark" src="/taifadevs-mark.png" alt="" width="38" height="38" />
+        <img class="brand-mark" src="/taifadevs-mark.png" alt="TaifaDevs logo" width="38" height="38" />
         <span class="brand-name">TaifaDevs</span>
       </a>
 
-      <button
-        class="menu-toggle"
-        type="button"
-        :aria-expanded="mobileMenuOpen"
-        aria-controls="primary-navigation"
-        :aria-label="mobileMenuOpen ? 'Close menu' : 'Open menu'"
-        @click="mobileMenuOpen = !mobileMenuOpen"
-      >
+      <button class="menu-toggle" type="button" :aria-expanded="mobileMenuOpen" aria-controls="primary-navigation"
+        :aria-label="mobileMenuOpen ? 'Close menu' : 'Open menu'" @click="mobileMenuOpen = !mobileMenuOpen">
         <span></span><span></span>
       </button>
 
       <nav id="primary-navigation" class="nav" :class="{ 'is-open': mobileMenuOpen }" aria-label="Main navigation">
-        <a href="/#top" class="nav-link" :class="{ active: route.type === 'home' && (!activeSection || activeSection === 'hero') }" @click="closeNavigation">Home</a>
+        <a href="/#top" class="nav-link"
+          :class="{ active: route.type === 'home' && (!activeSection || activeSection === 'hero') }"
+          @click="closeNavigation">Home</a>
 
         <details class="nav-services" :open="servicesMenuOpen">
-          <summary class="nav-link" :class="{ active: (route.type === 'home' && ['services', 'automation'].includes(activeSection)) || route.type === 'service-index' }" @click.prevent="servicesMenuOpen = !servicesMenuOpen">Services</summary>
+          <summary class="nav-link"
+            :class="{ active: (route.type === 'home' && ['services', 'automation'].includes(activeSection)) || route.type === 'service-index' }"
+            @click.prevent="servicesMenuOpen = !servicesMenuOpen">Services</summary>
           <div class="services-dropdown">
             <a href="/services/" @click="closeNavigation">All services</a>
-            <a v-for="service in services" :key="service.slug" :href="service.path" @click="closeNavigation">{{ service.shortTitle }}</a>
+            <a v-for="service in services" :key="service.slug" :href="service.path" @click="closeNavigation">{{
+              service.shortTitle }}</a>
           </div>
         </details>
 
-        <a href="/#projects" class="nav-link" :class="{ active: route.type === 'home' && ['projects', 'partners'].includes(activeSection) }" @click="closeNavigation">Our Work</a>
-        <a href="/#about" class="nav-link" :class="{ active: route.type === 'home' && activeSection === 'about' }" @click="closeNavigation">About</a>
-        <a href="/insights/" class="nav-link" :class="{ active: route.type === 'insights' || route.type === 'article' }" @click="closeNavigation">Insights</a>
-        <a href="/#contact" class="nav-link" :class="{ active: route.type === 'home' && activeSection === 'contact' }" @click="closeNavigation">Contact</a>
+        <a href="/#projects" class="nav-link"
+          :class="{ active: route.type === 'home' && ['projects', 'partners'].includes(activeSection) }"
+          @click="closeNavigation">Our Work</a>
+        <a href="/#about" class="nav-link" :class="{ active: route.type === 'home' && activeSection === 'about' }"
+          @click="closeNavigation">About</a>
+        <a href="/insights/" class="nav-link" :class="{ active: route.type === 'insights' || route.type === 'article' }"
+          @click="closeNavigation">Insights</a>
+        <a href="/#contact" class="nav-link" :class="{ active: route.type === 'home' && activeSection === 'contact' }"
+          @click="closeNavigation">Contact</a>
       </nav>
 
       <div class="header-actions">
