@@ -1,69 +1,112 @@
 <template>
-    <section id="contact" class="projects" aria-label="Contact">
-        <h1>Contact Taifa Devs</h1>
+    <article id="contact" class="projects contact-page">
+        <p class="section-kicker">Contact</p>
+        <h1>Contact TaifaDevs</h1>
+        <p class="lead">I’m based in Nairobi, we can meet in person or work over WhatsApp. Tell me what you need and
+            I’ll reply within one business day with questions or a quote.</p>
 
-        <p class="lead" style="margin-top: 0;">
-            Based in Nairobi, so we can meet in person or work over WhatsApp. Tell me what your business needs and I’ll reply within one business day with questions or a quote.
-        </p>
+        <div class="contact-layout">
+            <aside class="contact-profile">
+                <img class="contact-profile-photo" :src="founderImage"
+                    alt="Shaka Senaji, founder of TaifaDevs, a web developer in Nairobi." width="1024" height="1536"
+                    loading="lazy" @error="$event.currentTarget.hidden = true" />
+                <h2>Shaka Senaji</h2>
+                <p>Founder, TaifaDevs</p>
+                <p class="contact-reply-note">I reply within one business day.</p>
+                <nav class="contact-method-list" aria-label="Contact methods">
+                    <a class="contact-method contact-method-primary" :href="whatsappLink" target="_blank"
+                        rel="noopener"><span>WhatsApp</span><small>Fastest · start a conversation</small></a>
+                    <a class="contact-method"
+                        href="mailto:taifa.devs@proton.me"><span>Email</span><small>taifa.devs@proton.me</small></a>
+                    <a class="contact-method" href="tel:+254704210555"><span>Call</span><small>+254 704 210
+                            555</small></a>
+                </nav>
+            </aside>
 
-        <a class="submit whatsapp-contact" :href="whatsappLink" target="_blank" rel="noopener">Get a quote on WhatsApp <span aria-hidden="true">↗</span></a>
-
-        <div class="contact-founder">
-            <img class="founder-photo founder-photo-contact" :src="founderImage" alt="Shaka Senaji, founder of Taifa Devs, a web developer in Nairobi." width="1024" height="1536" loading="lazy" @error="$event.currentTarget.hidden = true" />
-            <span>You'll be talking to me directly.</span>
+            <section class="contact-form-panel" aria-labelledby="contact-form-title">
+                <h2 id="contact-form-title">Send me a project enquiry</h2>
+                <form class="form" @submit.prevent="submitContact" aria-label="Contact form">
+                    <label for="name">Your name</label>
+                    <input id="name" v-model="contactName" type="text" placeholder="Your name" autocomplete="name"
+                        required />
+                    <label for="email">Your email</label>
+                    <input id="email" v-model="contactEmail" type="email" placeholder="hello@example.com"
+                        autocomplete="email" required />
+                    <label id="service-label">Service <span>(optional)</span></label>
+                    <div class="contact-service-picker" @focusout="handleServicePickerFocusout">
+                        <button id="service" class="contact-service-trigger" type="button" role="combobox"
+                            aria-labelledby="service-label" aria-haspopup="listbox"
+                            aria-controls="contact-service-options" :aria-expanded="serviceMenuOpen"
+                            @click="serviceMenuOpen = !serviceMenuOpen"
+                            @keydown.escape.prevent="serviceMenuOpen = false"
+                            @keydown.arrow-down.prevent="serviceMenuOpen = true">
+                            <span>{{ serviceInterest || "Choose a service" }}</span>
+                            <span class="contact-service-chevron" aria-hidden="true"></span>
+                        </button>
+                        <div v-if="serviceMenuOpen" id="contact-service-options" class="contact-service-options"
+                            role="listbox" aria-labelledby="service-label">
+                            <button class="contact-service-option" type="button" role="option"
+                                :aria-selected="!serviceInterest" @click="selectService('')">Choose a service</button>
+                            <button v-for="service in services" :key="service.slug" class="contact-service-option"
+                                :class="{ 'is-selected': serviceInterest === service.shortTitle }" type="button"
+                                role="option" :aria-selected="serviceInterest === service.shortTitle"
+                                @click="selectService(service.shortTitle)">{{ service.shortTitle }}</button>
+                        </div>
+                    </div>
+                    <label for="message">Message</label>
+                    <textarea id="message" v-model="contactMessage"
+                        placeholder="What would you like your website or system to do?" required></textarea>
+                    <div class="form-honeypot" aria-hidden="true"><label for="website">Leave this empty</label><input
+                            id="website" v-model="websiteField" type="text" name="website" tabindex="-1"
+                            autocomplete="off" /></div>
+                    <div class="contact-actions">
+                        <button class="submit" type="submit" :disabled="contactStatus === 'sending'">
+                            {{ contactStatus === 'sending' ? 'Sending…' : 'Send enquiry' }}
+                        </button>
+                    </div>
+                    <p v-if="contactStatus === 'success'" class="form-status success" role="status">Thanks, your message
+                        was sent. I’ll reply within one business day.</p>
+                    <p v-if="contactStatus === 'error'" class="form-status error" role="alert">Something went wrong.
+                        Please try again or contact me on WhatsApp.</p>
+                </form>
+            </section>
         </div>
 
-        <form class="form" @submit.prevent="submitContact" aria-label="Contact form">
-            <label for="name">Your Name</label>
-            <input id="name" v-model="contactName" type="text" placeholder="Your name" autocomplete="name" required />
-
-            <label for="email" style="margin-top: 12px;">Your Email</label>
-            <input id="email" v-model="contactEmail" type="email" placeholder="hello@example.com" autocomplete="email"
-                required />
-
-            <label for="service" style="margin-top: 12px;">Service you are interested in <span>(optional)</span></label>
-            <select id="service" v-model="serviceInterest">
-                <option value="">Choose a service</option>
-                <option v-for="service in services" :key="service.slug" :value="service.shortTitle">{{
-                    service.shortTitle }}</option>
-            </select>
-
-            <label for="message" style="margin-top: 12px;">Message</label>
-            <textarea id="message" v-model="contactMessage"
-                placeholder="Briefly describe what you need (e.g. Starter Website, Business Website, System...)"
-                required></textarea>
-
-            <div class="contact-actions">
-                <button class="submit submit--soft" type="submit" :disabled="contactStatus === 'sending'">
-                    <span v-if="contactStatus !== 'sending'">Send</span>
-                    <span v-else>Sending....</span>
-                </button>
-
-                <a class="wa-btn" :href="whatsappLink" target="_blank" rel="noopener"
-                    aria-label="Talk on WhatsApp">
-                    <svg viewBox="0 0 32 32" class="wa-icon" aria-hidden="true">
-                        <path
-                            d="M19.11 17.53c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.12-.41-2.13-1.3-.79-.7-1.32-1.56-1.48-1.83-.16-.27-.02-.42.12-.56.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.04-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.44-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.65 1.12 2.83c.14.18 1.92 2.93 4.66 4.11.65.28 1.16.45 1.56.58.66.21 1.26.18 1.73.11.53-.08 1.6-.66 1.83-1.29.23-.63.23-1.17.16-1.29-.07-.12-.25-.2-.52-.34z" />
-                        <path
-                            d="M26.67 5.33A13.33 13.33 0 0 0 4.18 20.91L3 28l7.26-1.15a13.33 13.33 0 0 0 16.41-21.52zM16 24.44c-1.9 0-3.75-.5-5.36-1.45l-.38-.23-4.31.68.73-4.2-.25-.4a10.67 10.67 0 1 1 9.57 5.6z" />
-                    </svg>
-                </a>
-            </div>
-
-            <p v-if="contactStatus === 'success'" class="form-status success">
-                Message sent ✓ <br>I will reply within one business day.
-            </p>
-
-            <p v-if="contactStatus === 'error'" class="form-status error">
-                Something went wrong. Please try again or WhatsApp us.
-            </p>
-        </form>
-
-        <p class="footer">
-            Prefer email?
-            <a href="mailto:taifa.devs@proton.me" style="color: whitesmoke;">taifa.devs@proton.me</a>
-        </p>
-    </section>
+        <section class="contact-next" aria-labelledby="contact-next-title">
+            <p class="section-kicker">What happens next</p>
+            <h2 id="contact-next-title">Three simple steps.</h2>
+            <ol class="home-process-grid">
+                <li><span>01</span>
+                    <h3>I review your enquiry</h3>
+                    <p>I reply within one business day with questions or next steps.</p>
+                </li>
+                <li><span>02</span>
+                    <h3>You get a clear quote</h3>
+                    <p>We agree scope, timing and price before work begins.</p>
+                </li>
+                <li><span>03</span>
+                    <h3>We build and launch</h3>
+                    <p>You review the work before launch, then get 30 days of free fixes.</p>
+                </li>
+            </ol>
+        </section>
+        <section class="contact-faq faq" aria-labelledby="contact-faq-title">
+            <h2 id="contact-faq-title">A few quick answers</h2>
+            <details>
+                <summary>Can we meet in person?</summary>
+                <p>Yes. I’m based in Nairobi and can arrange a meeting across the city, or we can work over WhatsApp.
+                </p>
+            </details>
+            <details>
+                <summary>What should I include in my message?</summary>
+                <p>Tell me what you need, who will use it and any deadline or budget you already have in mind.</p>
+            </details>
+            <details>
+                <summary>How soon will I hear back?</summary>
+                <p>I reply within one business day with questions or a quote.</p>
+            </details>
+        </section>
+    </article>
 </template>
 <script setup>
 import { ref } from "vue";
@@ -77,9 +120,24 @@ const contactMessage = ref("");
 const serviceInterest = ref("");
 const contactStatus = ref("idle");
 const founderImage = "/founder-shaka-senaji-taifa-devs.webp";
+const websiteField = ref("");
+const serviceMenuOpen = ref(false);
+
+function selectService(value) {
+    serviceInterest.value = value;
+    serviceMenuOpen.value = false;
+}
+
+function handleServicePickerFocusout(event) {
+    if (!event.currentTarget.contains(event.relatedTarget)) serviceMenuOpen.value = false;
+}
 
 
 async function submitContact() {
+    if (websiteField.value) {
+        contactStatus.value = "success";
+        return;
+    }
     contactStatus.value = "sending";
 
     try {

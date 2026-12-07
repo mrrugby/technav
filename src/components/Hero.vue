@@ -4,7 +4,7 @@
       <h1>Websites, systems and automation <span class="hero-heading-accent">for businesses that want more customers and less admin.</span></h1>
 
       <p class="lead">
-        Built for Nairobi businesses. Websites from KES 25,000, live in 3–7 days. We help shops, clinics, agencies,
+        Built for Nairobi businesses. Websites from KES 25,000, live in 3–7 days. We help stores, clinics, agencies,
         schools and service providers handle WhatsApp enquiries, M-Pesa payments and the work behind each sale.
       </p>
 
@@ -12,11 +12,14 @@
         <a class="submit" :href="whatsappLink" target="_blank" rel="noopener">Get a quote on WhatsApp <span aria-hidden="true">↗</span></a>
         <a class="secondary-cta" href="/pricing/">See pricing <span aria-hidden="true">→</span></a>
       </div>
+      <ul class="proof-strip" aria-label="Project details">
+        <li>From KES 25,000</li><li>Live in 3–7 days</li><li>30 days of free fixes</li><li>M-Pesa ready</li>
+      </ul>
     </section>
 
     <aside class="service-snapshot" aria-labelledby="snapshot-title">
       <h2 id="snapshot-title">What we build</h2>
-      <p class="snapshot-intro">From a first website to a system that tracks orders, stock or customer balances.</p>
+      <p class="snapshot-intro">We help Nairobi businesses turn more WhatsApp enquiries into customers, accept payments and spend less time on repeat admin.</p>
 
       <div class="snapshot-list">
         <a class="snapshot-item" href="/services/web-development/">

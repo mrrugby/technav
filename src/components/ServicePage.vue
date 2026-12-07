@@ -16,6 +16,16 @@
       <p class="service-copy">{{ service.problem }}</p>
     </section>
 
+    <section v-if="serviceExample" class="projects service-example" aria-label="Project example">
+      <p class="section-kicker">{{ serviceExample.label }}</p>
+      <h2>{{ serviceExample.title }}</h2>
+      <div class="service-example-grid">
+        <div><strong>Problem</strong><p>{{ serviceExample.problem }}</p></div>
+        <div><strong>Build</strong><p>{{ serviceExample.build }}</p></div>
+        <div><strong>Outcome</strong><p>{{ serviceExample.outcome }}</p></div>
+      </div>
+    </section>
+
     <section v-if="service.automationGroups" class="projects service-content-section">
       <h2>Automation that fits the job</h2>
       <p class="section-intro">Some tasks call for a simple workflow. Others benefit from AI-assisted processing or a custom integration. We recommend an approach based on your requirements.</p>
@@ -74,7 +84,7 @@
       </div>
     </section>
 
-    <section class="projects service-content-section">
+    <section v-if="relatedCaseStudy" class="projects service-content-section">
       <h2>Related work</h2>
       <a class="project related-case-study" :href="relatedCaseStudy.path">
         <div class="project-title">{{ relatedCaseStudy.client }}</div>
@@ -93,10 +103,14 @@
 
 <script setup>
 import { computed } from "vue";
-import { serviceBySlug } from "../content/services.js";
+import { relatedCaseStudyByService, serviceBySlug, serviceExamples } from "../content/services.js";
 import { caseStudies } from "../content/projects.js";
 
 const props = defineProps({ service: { type: Object, required: true } });
 const relatedServices = computed(() => (props.service.related || []).map((slug) => serviceBySlug[slug]).filter(Boolean));
-const relatedCaseStudy = computed(() => props.service.slug === "app-development" ? caseStudies.find((project) => project.slug === "debtly") : caseStudies.find((project) => project.slug === "auriva-bookkeeping"));
+const serviceExample = computed(() => serviceExamples[props.service.slug]);
+const relatedCaseStudy = computed(() => {
+  const slug = relatedCaseStudyByService[props.service.slug];
+  return slug ? caseStudies.find((project) => project.slug === slug) : null;
+});
 </script>

@@ -1,7 +1,7 @@
 <template>
   <div class="page" id="top">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="Taifa Devs home">
+      <a class="brand" href="/" aria-label="TaifaDevs home">
         <img class="brand-mark" src="/taifadevs-mark.png" alt="TaifaDevs logo" width="38" height="38" />
         <span class="brand-name">Taifa<span>Devs</span></span>
       </a>
@@ -56,22 +56,30 @@
           <p class="section-kicker">404</p>
           <h1>We couldn't find that page.</h1>
           <p class="lead">The page may have moved, or the address may be incorrect.</p>
-        <a class="submit" href="/">Return home</a>
+          <a class="submit" href="/">Return home</a>
         </section>
       </div>
     </main>
 
     <footer class="site-footer">
-      <a class="footer-brand" href="/" aria-label="Taifa Devs home">
-        <img src="/taifadevs-mark.png" alt="" width="34" height="34" />
-        <span>Taifa<span>Devs</span></span>
-      </a>
-      <nav class="footer-nav" aria-label="Footer navigation">
+      <div class="footer-business">
+        <a class="footer-brand" href="/" aria-label="TaifaDevs home">
+          <img src="/taifadevs-mark.png" alt="" width="34" height="34" />
+          <span>Taifa<span>Devs</span></span>
+        </a>
+        <span>Nairobi, Kenya</span>
+        <a href="tel:+254704210555">+254 704 210 555</a>
+        <a href="mailto:taifa.devs@proton.me">taifa.devs@proton.me</a>
+      </div>
+      <nav class="footer-nav" aria-label="Footer quick links">
         <a href="/services/">Services</a><a href="/work/">Work</a><a href="/pricing/">Pricing</a>
         <a href="/about/">About</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a>
       </nav>
-      <a class="footer-whatsapp" :href="whatsappLink" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
-      <span>© {{ currentYear }} TaifaDevs</span>
+      <div class="footer-actions">
+        <a class="footer-whatsapp" :href="whatsappLink" target="_blank" rel="noopener">WhatsApp <span
+            aria-hidden="true">↗</span></a>
+        <span>© {{ currentYear }} TaifaDevs</span>
+      </div>
     </footer>
   </div>
 </template>
@@ -134,6 +142,8 @@ function applyPageMetadata(page) {
   if (ogTitle) ogTitle.setAttribute("content", page.title);
   const ogDescription = document.querySelector('meta[property="og:description"]');
   if (ogDescription) ogDescription.setAttribute("content", page.description);
+  const ogType = document.querySelector('meta[property="og:type"]');
+  if (ogType) ogType.setAttribute("content", page.ogType || "website");
   const ogUrl = document.querySelector('meta[property="og:url"]');
   if (ogUrl) ogUrl.setAttribute("content", `${siteUrl}${page.canonical}`);
   const twitterTitle = document.querySelector('meta[name="twitter:title"]');

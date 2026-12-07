@@ -1,24 +1,19 @@
 <template>
-  <section id="automation" class="projects automation-feature">
-    <p class="section-kicker">Featured service</p>
-    <h2>Work smarter with AI and automation.</h2>
-    <p class="section-intro">Your business shouldn't spend valuable time on tasks that could be handled automatically. We build intelligent workflows that help businesses manage enquiries, process information, connect applications and simplify repetitive operations.</p>
-    <div class="use-case-grid">
-      <article v-for="item in examples" :key="item.challenge" class="project use-case-card">
-        <h3>{{ item.challenge }}</h3>
-        <p>{{ item.approach }}</p>
-      </article>
+  <section id="automation" class="projects automation-feature home-ai-spotlight">
+    <div class="home-ai-copy">
+      <p class="section-kicker">AI &amp; automation</p>
+      <h2>See how an enquiry can move from WhatsApp to a follow-up.</h2>
+      <p class="section-intro">An illustrative workflow preview: capture the request, keep it in a shared sheet, and send a quick acknowledgement.</p>
+      <a class="submit" href="/services/ai-automation/">Explore AI automation <span aria-hidden="true">↗</span></a>
     </div>
-    <p class="tiny-note">Examples of possible solutions, based on each business's requirements.</p>
-    <a class="submit" href="/services/ai-automation/">Explore AI Automation <span aria-hidden="true">↗</span></a>
+    <div class="workflow-preview" aria-label="Illustrative automation workflow">
+      <p class="workflow-preview-label">Example workflow · preview</p>
+      <div class="workflow-step"><span>01</span><div><strong>WhatsApp enquiry</strong><small>“Hi, I need a website for my shop.”</small></div></div>
+      <div class="workflow-connector" aria-hidden="true">↓</div>
+      <div class="workflow-step"><span>02</span><div><strong>Google Sheet row</strong><small>Name · phone · service · date</small></div></div>
+      <div class="workflow-connector" aria-hidden="true">↓</div>
+      <div class="workflow-step"><span>03</span><div><strong>Instant acknowledgement</strong><small>“Thanks, I’ve received your enquiry.”</small></div></div>
+      <p class="tiny-note">Illustration only. A real workflow is scoped and connected to the tools you use.</p>
+    </div>
   </section>
 </template>
-
-<script setup>
-const examples = [
-  { challenge: "Too many customer enquiries", approach: "Automated enquiry capture and follow-ups." },
-  { challenge: "Repetitive document work", approach: "AI-assisted extraction and organisation for human review." },
-  { challenge: "Manual data entry", approach: "Automated data collection between connected tools." },
-  { challenge: "Missed follow-ups", approach: "Reminders and notifications tied to agreed workflows." },
-];
-</script>

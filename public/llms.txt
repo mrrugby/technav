@@ -1,19 +1,19 @@
-# Taifa Devs
+# TaifaDevs
 
-> Taifa Devs builds websites, business systems and AI automation for small businesses in Nairobi, Kenya.
+> TaifaDevs builds websites, business systems and AI automation for businesses in Nairobi, Kenya.
 
 ## Main pages
 
-- [Taifa Devs](https://taifadevs.co.ke/): Websites, systems and automation for businesses that want more customers and less admin. Websites from KES 25,000.
+- [TaifaDevs](https://taifadevs.co.ke/): Websites, systems and automation for businesses that want more customers and less admin. Websites from KES 25,000.
 - [Services](https://taifadevs.co.ke/services/): Web development, custom software, AI automation, Shopify and e-commerce, SEO, and website maintenance.
 - [Pricing](https://taifadevs.co.ke/pricing/): Website, software and e-commerce packages with scope details and FAQs.
 - [Our work](https://taifadevs.co.ke/work/): Case studies for Auriva Bookkeeping, Big Spender Events and Debtly.
-- [About Shaka Senaji](https://taifadevs.co.ke/about/): About the founder of Taifa Devs.
+- [About Shaka Senaji](https://taifadevs.co.ke/about/): About the founder of TaifaDevs.
 - [Contact](https://taifadevs.co.ke/contact/): Enquire by form, WhatsApp or email.
 
 ## Services
 
-- [Web Design & Development](https://taifadevs.co.ke/services/web-development/): Responsive websites and web applications for small businesses in Nairobi.
+- [Web Design & Development](https://taifadevs.co.ke/services/web-development/): Responsive websites and web applications for businesses in Nairobi.
 - [App & Software Development](https://taifadevs.co.ke/services/app-development/): Customer balance, stock, order and workflow systems.
 - [AI & Business Automation](https://taifadevs.co.ke/services/ai-automation/): Enquiry capture, document processing and follow-up automation.
 - [Shopify & E-commerce](https://taifadevs.co.ke/services/shopify-ecommerce/): Online stores, catalogues, checkout, payment options and order management.

@@ -3,12 +3,12 @@ export const articles = [
   {
     slug: "shopify-store-success",
     title: "How to Build a Successful Shopify Store in Kenya",
-    metaTitle: "Build a Successful Shopify Store in Kenya | Taifa Devs",
+    metaTitle: "Build a Successful Shopify Store in Kenya | TaifaDevs",
     metaDescription:
       "Plan a Shopify store for Kenyan customers, from product pages and M-Pesa options to delivery, trust and post-launch improvements.",
     author: "Shaka Senaji",
     publishedAt: "2026-12-07",
-    updatedAt: "2026-12-07",
+    updatedAt: "2026-12-08",
     category: "Shopify & E-commerce",
     excerpt:
       "A successful online store starts with a clear customer, a manageable product range and a checkout that fits how people buy. Use this guide to plan a Shopify store for customers in Kenya, before and after launch.",
@@ -30,8 +30,8 @@ export const articles = [
       {
         heading: "Plan payments for Kenyan buyers",
         paragraphs: [
-          "Choose payment methods based on your customers and the providers your store can actually use. M-Pesa is familiar to many Kenyan buyers, but the exact integration depends on the Shopify plan, payment provider, business account and current provider support. Confirm those details before promising STK Push at checkout. A till or paybill instruction can be a simpler fallback, though it may need a manual step to match payments to orders.",
-          "Show payment options before the final checkout step and explain what happens after a payment succeeds or fails. If you use a third-party provider, include its transaction costs in your pricing and check how refunds, settlement timing and order confirmation work. Test the complete flow with a small transaction before inviting customers to use it.",
+          "Choose payment methods based on your customers and the providers your store can actually use. M-Pesa integration depends on the supported payment gateway, its approvals and your store setup. The gateway sets its own processing charges. If the gateway processes payments as a Shopify third-party provider, Shopify may also charge a plan-based transaction fee. Confirm STK Push support and check both sets of terms before quoting a total. A till or paybill instruction can be a simpler manual option, though it may need a step to match payments to orders.",
+          "Show payment options before the final checkout step and explain what happens after a payment succeeds or fails. Include applicable gateway processing costs and Shopify transaction charges in your store budget, and check how refunds, settlement timing and order confirmation work. Test the complete flow before inviting customers to use it.",
         ],
       },
       {

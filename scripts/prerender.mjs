@@ -13,7 +13,7 @@ import { siteUrl } from "../src/content/site.js";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const paths = ["/", "/services/", "/pricing/", "/work/", ...caseStudies.map((project) => project.path), "/about/", "/contact/", ...services.map((service) => service.path), "/insights/", ...articles.map((article) => `/insights/${article.slug}/`)];
-const sitemapPaths = paths.filter((routePath) => routePath !== "/insights/" || articles.length >= 3);
+const sitemapPaths = paths;
 
 function escapeAttribute(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
@@ -35,6 +35,7 @@ function pageHtml(template, page, body) {
   html = setMeta(html, 'name="description"', `<meta name="description" content="${escapeAttribute(page.description)}" />`);
   html = setMeta(html, 'name="robots"', `<meta name="robots" content="${page.noIndex ? "noindex, follow" : "index, follow"}" />`);
   html = setMeta(html, 'property="og:title"', `<meta property="og:title" content="${escapeAttribute(page.title)}" />`);
+  html = setMeta(html, 'property="og:type"', `<meta property="og:type" content="${page.ogType || "website"}" />`);
   html = setMeta(html, 'property="og:description"', `<meta property="og:description" content="${escapeAttribute(page.description)}" />`);
   html = setMeta(html, 'property="og:url"', `<meta property="og:url" content="${canonical}" />`);
   html = setMeta(html, 'name="twitter:title"', `<meta name="twitter:title" content="${escapeAttribute(page.title)}" />`);

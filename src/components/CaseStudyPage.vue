@@ -3,7 +3,7 @@
     <p class="section-kicker"><a href="/work/">Our work</a> / {{ caseStudy.category }}</p>
     <header class="case-study-hero">
       <div class="case-study-intro">
-        <p class="case-study-label">{{ caseStudy.category }} · Case study</p>
+        <p class="case-study-label">{{ caseStudy.ownership }} · {{ caseStudy.category }}</p>
         <h1>{{ caseStudy.client }}</h1>
         <p class="lead">{{ caseStudy.summary }}</p>
         <div class="case-study-hero-links">
@@ -14,7 +14,6 @@
       <div class="case-study-monogram" aria-hidden="true">{{ monogram }}</div>
     </header>
     <section class="case-study-details">
-      <section class="case-study-section"><h2>Client</h2><p>{{ caseStudy.client }} works in {{ caseStudy.category.toLowerCase() }}.</p></section>
       <section class="case-study-section"><h2>The problem</h2><p>{{ caseStudy.problem }}</p></section>
       <section class="case-study-section"><h2>What we built</h2><p>{{ caseStudy.build }}</p></section>
       <section class="case-study-section"><h2>Result</h2><p>{{ caseStudy.result }}</p></section>
