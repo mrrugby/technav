@@ -1,14 +1,17 @@
 <template>
     <section id="contact" class="projects" aria-label="Contact">
-        <h2 style="font-size: 25px;">Contact</h2>
+        <h1>Contact Taifa Devs</h1>
 
         <p class="lead" style="margin-top: 0;">
-<<<<<<< HEAD
-            Tell us what you need. We will respond with a straightforward plan and a cost.
-=======
-            Tell us about your business and what you would like to improve. We'll help you explore a practical solution and provide a clear proposal.
->>>>>>> dev
+            Based in Nairobi, so we can meet in person or work over WhatsApp. Tell me what your business needs and I’ll reply within one business day with questions or a quote.
         </p>
+
+        <a class="submit whatsapp-contact" :href="whatsappLink" target="_blank" rel="noopener">Get a quote on WhatsApp <span aria-hidden="true">↗</span></a>
+
+        <div class="contact-founder">
+            <img class="founder-photo founder-photo-contact" :src="founderImage" alt="Shaka Senaji, founder of Taifa Devs, a web developer in Nairobi." width="1024" height="1536" loading="lazy" @error="$event.currentTarget.hidden = true" />
+            <span>You'll be talking to me directly.</span>
+        </div>
 
         <form class="form" @submit.prevent="submitContact" aria-label="Contact form">
             <label for="name">Your Name</label>
@@ -18,15 +21,13 @@
             <input id="email" v-model="contactEmail" type="email" placeholder="hello@example.com" autocomplete="email"
                 required />
 
-<<<<<<< HEAD
-=======
             <label for="service" style="margin-top: 12px;">Service you are interested in <span>(optional)</span></label>
             <select id="service" v-model="serviceInterest">
                 <option value="">Choose a service</option>
-                <option v-for="service in services" :key="service.slug" :value="service.shortTitle">{{ service.shortTitle }}</option>
+                <option v-for="service in services" :key="service.slug" :value="service.shortTitle">{{
+                    service.shortTitle }}</option>
             </select>
 
->>>>>>> dev
             <label for="message" style="margin-top: 12px;">Message</label>
             <textarea id="message" v-model="contactMessage"
                 placeholder="Briefly describe what you need (e.g. Starter Website, Business Website, System...)"
@@ -38,7 +39,7 @@
                     <span v-else>Sending....</span>
                 </button>
 
-                <a class="wa-btn" :href="getWhatsAppLink()" target="_blank" rel="noopener"
+                <a class="wa-btn" :href="whatsappLink" target="_blank" rel="noopener"
                     aria-label="Talk on WhatsApp">
                     <svg viewBox="0 0 32 32" class="wa-icon" aria-hidden="true">
                         <path
@@ -50,7 +51,7 @@
             </div>
 
             <p v-if="contactStatus === 'success'" class="form-status success">
-                Message sent ✓ <br>We will reply shortly.
+                Message sent ✓ <br>I will reply within one business day.
             </p>
 
             <p v-if="contactStatus === 'error'" class="form-status error">
@@ -59,42 +60,24 @@
         </form>
 
         <p class="footer">
-            Prefer direct email?
+            Prefer email?
             <a href="mailto:taifa.devs@proton.me" style="color: whitesmoke;">taifa.devs@proton.me</a>
         </p>
     </section>
 </template>
 <script setup>
 import { ref } from "vue";
-<<<<<<< HEAD
-=======
 import { services } from "../content/services.js";
->>>>>>> dev
 const EMAILURL = "https://emailsendr.taifa-devs.workers.dev";
-const WHATSAPP_NUMBER = "254704210555";
+const whatsappLink = "https://wa.me/254704210555?text=Hi%20TaifaDevs%2C%20I%27d%20like%20help%20with%3A%20";
 
 const contactName = ref("");
 const contactEmail = ref("");
 const contactMessage = ref("");
-<<<<<<< HEAD
-=======
 const serviceInterest = ref("");
->>>>>>> dev
 const contactStatus = ref("idle");
+const founderImage = "/founder-shaka-senaji-taifa-devs.webp";
 
-
-function getWhatsAppLink() {
-    const text = (
-        `Hi TaifaDevs, my name is ${contactName.value || ""}. ` +
-<<<<<<< HEAD
-        `I need help with: ${contactMessage.value || ""}`
-=======
-        `I need help with: ${serviceInterest.value ? `${serviceInterest.value} — ` : ""}${contactMessage.value || ""}`
->>>>>>> dev
-    ).trim();
-
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-}
 
 async function submitContact() {
     contactStatus.value = "sending";
@@ -103,11 +86,7 @@ async function submitContact() {
         const payload = {
             name: contactName.value.trim(),
             email: contactEmail.value.trim(),
-<<<<<<< HEAD
-            message: contactMessage.value.trim(),
-=======
             message: [serviceInterest.value && `Service of interest: ${serviceInterest.value}`, contactMessage.value.trim()].filter(Boolean).join("\n\n"),
->>>>>>> dev
         };
 
         const res = await fetch(EMAILURL, {
@@ -121,14 +100,13 @@ async function submitContact() {
 
         if (!res.ok) throw new Error("Form submit failed");
 
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "contact_form_submit" });
         contactStatus.value = "success";
         contactName.value = "";
         contactEmail.value = "";
         contactMessage.value = "";
-<<<<<<< HEAD
-=======
         serviceInterest.value = "";
->>>>>>> dev
 
         setTimeout(() => {
             contactStatus.value = "idle";
@@ -137,8 +115,4 @@ async function submitContact() {
         contactStatus.value = "error";
     }
 }
-<<<<<<< HEAD
 </script>
-=======
-</script>
->>>>>>> dev

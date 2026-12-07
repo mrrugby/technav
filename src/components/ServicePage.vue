@@ -5,9 +5,10 @@
       <h1>{{ service.title }}</h1>
       <p class="lead">{{ service.intro }}</p>
       <div class="cta-row">
-        <a class="submit" href="/#contact">Discuss this service <span aria-hidden="true">↗</span></a>
-        <a class="secondary-cta" href="/services/">Explore all services</a>
+        <a class="submit" href="/contact/">Discuss this service <span aria-hidden="true">↗</span></a>
+        <a class="secondary-cta" href="/pricing/">See pricing</a>
       </div>
+      <p v-if="service.startingPrice" class="service-starting-price">Starting from KES {{ service.startingPrice.toLocaleString("en-KE") }}</p>
     </section>
 
     <section class="projects service-content-section">
@@ -73,10 +74,19 @@
       </div>
     </section>
 
+    <section class="projects service-content-section">
+      <h2>Related work</h2>
+      <a class="project related-case-study" :href="relatedCaseStudy.path">
+        <div class="project-title">{{ relatedCaseStudy.client }}</div>
+        <div class="project-meta">{{ relatedCaseStudy.summary }}</div>
+        <span class="partner-link">Read the case study <span aria-hidden="true">↗</span></span>
+      </a>
+    </section>
+
     <section class="projects service-cta">
       <h2>Let's discuss what your business needs.</h2>
-      <p class="section-intro">Tell us what you would like to improve. We'll help you explore a practical solution and provide a clear proposal.</p>
-      <a class="submit" href="/#contact">Start an enquiry <span aria-hidden="true">↗</span></a>
+      <p class="section-intro">Tell us what you would like to improve. We'll help you choose a clear scope and provide a proposal.</p>
+      <a class="submit" href="/contact/">Start an enquiry <span aria-hidden="true">↗</span></a>
     </section>
   </article>
 </template>
@@ -84,7 +94,9 @@
 <script setup>
 import { computed } from "vue";
 import { serviceBySlug } from "../content/services.js";
+import { caseStudies } from "../content/projects.js";
 
 const props = defineProps({ service: { type: Object, required: true } });
 const relatedServices = computed(() => (props.service.related || []).map((slug) => serviceBySlug[slug]).filter(Boolean));
+const relatedCaseStudy = computed(() => props.service.slug === "app-development" ? caseStudies.find((project) => project.slug === "debtly") : caseStudies.find((project) => project.slug === "auriva-bookkeeping"));
 </script>

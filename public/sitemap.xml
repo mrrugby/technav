@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-<<<<<<< HEAD
-    <loc>https://technav.store/</loc>
-    <priority>1.0</priority>
-  </url>
-=======
-    <loc>https://taifadevs.co.ke/</loc>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://taifadevs.co.ke/</loc></url>
   <url><loc>https://taifadevs.co.ke/services/</loc></url>
+  <url><loc>https://taifadevs.co.ke/pricing/</loc></url>
+  <url><loc>https://taifadevs.co.ke/work/</loc></url>
+  <url><loc>https://taifadevs.co.ke/work/auriva-bookkeeping/</loc></url>
+  <url><loc>https://taifadevs.co.ke/work/big-spender-events/</loc></url>
+  <url><loc>https://taifadevs.co.ke/work/debtly/</loc></url>
+  <url><loc>https://taifadevs.co.ke/work/shaka-senaji-portfolio/</loc></url>
+  <url><loc>https://taifadevs.co.ke/about/</loc></url>
+  <url><loc>https://taifadevs.co.ke/contact/</loc></url>
   <url><loc>https://taifadevs.co.ke/services/web-development/</loc></url>
   <url><loc>https://taifadevs.co.ke/services/app-development/</loc></url>
   <url><loc>https://taifadevs.co.ke/services/ai-automation/</loc></url>
   <url><loc>https://taifadevs.co.ke/services/shopify-ecommerce/</loc></url>
   <url><loc>https://taifadevs.co.ke/services/seo-digital-marketing/</loc></url>
   <url><loc>https://taifadevs.co.ke/services/website-maintenance/</loc></url>
->>>>>>> dev
+  <url><loc>https://taifadevs.co.ke/insights/shopify-store-success/</loc></url>
 </urlset>

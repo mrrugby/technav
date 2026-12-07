@@ -1,29 +1,23 @@
 <template>
   <section class="projects insights-page">
     <p class="section-kicker">Insights</p>
-    <h1>Practical ideas for using technology in business.</h1>
-    <p class="lead">We are preparing useful articles for businesses in Kenya and beyond. No articles have been published yet.</p>
-    <h2>Topics we plan to cover</h2>
-    <div class="service-card-grid insight-category-grid">
-      <article v-for="category in categories" :key="category.title" class="project service-info-card">
-        <h3>{{ category.title }}</h3>
-        <p>{{ category.description }}</p>
+    <h1>Guides for websites, software and online stores.</h1>
+    <p class="lead">Our first guide covers the decisions behind a Shopify store that customers can understand and use, from product details to payment and delivery.</p>
+    <div class="project-list work-grid">
+      <article v-for="article in articles" :key="article.slug" class="project insight-card">
+        <p class="project-meta">{{ article.category }} · {{ formatDate(article.publishedAt) }}</p>
+        <h2 class="project-title"><a :href="`/insights/${article.slug}/`">{{ article.title }}</a></h2>
+        <p>{{ article.excerpt }}</p>
+        <a class="partner-link" :href="`/insights/${article.slug}/`">Read the guide <span aria-hidden="true">↗</span></a>
       </article>
-    </div>
-    <div class="insights-empty-state">
-      <h2>New articles are in preparation.</h2>
-      <p>In the meantime, tell us what you would like to improve in your business.</p>
-      <a class="submit" href="/#contact">Talk to Taifa Devs</a>
     </div>
   </section>
 </template>
 
 <script setup>
-const categories = [
-  { title: "AI & Automation", description: "Practical ways to reduce repetitive work and connect business tools." },
-  { title: "Business Technology", description: "Choosing and using technology to support everyday operations." },
-  { title: "Web Development", description: "Websites and applications that help businesses serve customers." },
-  { title: "Digital Marketing & SEO", description: "Clear guidance on search visibility and useful online content." },
-  { title: "Business Growth", description: "Technology considerations for small and growing businesses." },
-];
+import { articles } from "../content/articles.js";
+
+function formatDate(value) {
+  return new Intl.DateTimeFormat("en-KE", { dateStyle: "long" }).format(new Date(value));
+}
 </script>

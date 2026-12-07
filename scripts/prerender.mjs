@@ -6,13 +6,14 @@ import { createSSRApp } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { services } from "../src/content/services.js";
 import { articles } from "../src/content/articles.js";
+import { caseStudies } from "../src/content/projects.js";
 import { getRoute, getStructuredData } from "../src/content/routes.js";
 import { siteUrl } from "../src/content/site.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
-const paths = ["/", "/services/", ...services.map((service) => service.path), "/insights/", ...articles.map((article) => `/insights/${article.slug}/`)];
-const sitemapPaths = paths.filter((routePath) => routePath !== "/insights/" || articles.length > 0);
+const paths = ["/", "/services/", "/pricing/", "/work/", ...caseStudies.map((project) => project.path), "/about/", "/contact/", ...services.map((service) => service.path), "/insights/", ...articles.map((article) => `/insights/${article.slug}/`)];
+const sitemapPaths = paths.filter((routePath) => routePath !== "/insights/" || articles.length >= 3);
 
 function escapeAttribute(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
@@ -38,6 +39,9 @@ function pageHtml(template, page, body) {
   html = setMeta(html, 'property="og:url"', `<meta property="og:url" content="${canonical}" />`);
   html = setMeta(html, 'name="twitter:title"', `<meta name="twitter:title" content="${escapeAttribute(page.title)}" />`);
   html = setMeta(html, 'name="twitter:description"', `<meta name="twitter:description" content="${escapeAttribute(page.description)}" />`);
+  const shareImage = page.image || `${siteUrl}/share-default.png`;
+  html = setMeta(html, 'property="og:image"', `<meta property="og:image" content="${escapeAttribute(shareImage)}" />`);
+  html = setMeta(html, 'name="twitter:image"', `<meta name="twitter:image" content="${escapeAttribute(shareImage)}" />`);
   return html;
 }
 
